@@ -18,7 +18,7 @@ test('le thème suit le jour de la semaine', () => {
   }
 });
 test('après une mise à jour, le passé ne change pas et les nouvelles fiches passent en premier', () => {
-  const p = planifier(base, {}, j0, 60), plusTard = plusJours(j0, 45);
+  const p = planifier(base, {}, j0, base.fiches.length + 20), plusTard = plusJours(j0, base.fiches.length + 3);
   const nv = { ...base, fiches: [...base.fiches, { ...base.fiches[0], id: 'nouvelle' }] };
   const q = planifier(nv, p, plusTard, 60);
   for (const d in p) if (d <= cle(plusTard)) assert.equal(q[d], p[d]);
