@@ -12,6 +12,16 @@ Les nouvelles fiches sont téléchargées quand le téléphone a du réseau.
 5. Ouvrir le fichier et accepter l'installation depuis cette source.
 6. Dans l'app, toucher « Recevoir la fiche chaque jour ».
 
+## Lire et réviser
+
+- « Marquer comme lu », en bas de chaque fiche, la range parmi les lues et ouvre la fiche suivante pas encore lue.
+- Onglet **Révision** : une fiche lue revient 3 jours plus tard. « Je savais » l'espace davantage (7, 14, 30 puis 60 jours), « À revoir » la ramène le lendemain.
+
+## Essayer une modification avant de la publier
+
+Une demande de modification (pull request) fabrique un APK d'essai sans créer de version :
+onglet **Actions** du dépôt, ouvrir l'exécution, puis télécharger `ortho-du-jour-essai` (un .zip qui contient l'APK, connexion GitHub nécessaire).
+
 ## Ajouter ou corriger des fiches
 
 Modifier `www/fiches.json` :

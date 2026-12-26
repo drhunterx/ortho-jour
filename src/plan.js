@@ -40,3 +40,41 @@ export function verifier(b) {
   }
   return b;
 }
+
+// ---------- Révision espacée
+// revisions = { "id-fiche": { p: palier, d: "2026-12-29" } } : d est le jour où la fiche revient.
+// Chaque « Je savais » espace davantage la fiche ; « À revoir » la ramène le lendemain.
+export const PALIERS = [3, 7, 14, 30, 60];
+
+// Première lecture : la fiche revient dans 3 jours. Une fiche déjà suivie ne bouge pas.
+export function apprendre(revisions, id, maintenant) {
+  if (revisions[id]) return revisions;
+  return { ...revisions, [id]: { p: 0, d: cle(plusJours(maintenant, PALIERS[0])) } };
+}
+
+export function noter(revisions, id, su, maintenant) {
+  const ancien = revisions[id];
+  if (!su) return { ...revisions, [id]: { p: 0, d: cle(plusJours(maintenant, 1)) } };
+  const p = ancien ? Math.min(ancien.p + 1, PALIERS.length - 1) : 0;
+  return { ...revisions, [id]: { p, d: cle(plusJours(maintenant, PALIERS[p])) } };
+}
+
+// Fiches à revoir aujourd'hui (ou en retard), la plus en retard d'abord.
+export function aReviser(revisions, ids, maintenant) {
+  const auj = cle(maintenant), connues = new Set(ids);
+  return Object.entries(revisions).filter(([id, r]) => connues.has(id) && r.d <= auj)
+    .sort(([a, x], [b, y]) => x.d < y.d ? -1 : x.d > y.d ? 1 : ids.indexOf(a) - ids.indexOf(b)).map(([id]) => id);
+}
+
+// Prochaine révision prévue après aujourd'hui : { d, n } ou null.
+export function prochaineRevision(revisions, ids, maintenant) {
+  const auj = cle(maintenant), connues = new Set(ids);
+  const futures = Object.entries(revisions).filter(([id, r]) => connues.has(id) && r.d > auj).map(([, r]) => r.d).sort();
+  return futures.length ? { d: futures[0], n: futures.filter(d => d === futures[0]).length } : null;
+}
+
+// Fiche suivante après « Marquer comme lu » : d'abord une fiche pas encore lue, dans l'ordre de la liste.
+export function suivante(ids, id, lues) {
+  const i = ids.indexOf(id), tour = [...ids.slice(i + 1), ...ids.slice(0, Math.max(i, 0))];
+  return tour.find(x => !lues.includes(x)) || tour[0] || null;
+}
