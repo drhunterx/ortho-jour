@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "maj": "2026-12-26",
  "themes": [
   {
@@ -762,6 +762,125 @@
    "reponse": "Une hernie discale lombaire volumineuse.",
    "source": "GIRFT, National Suspected Cauda Equina Syndrome Pathway, 2023.",
    "recherche": "cauda equina syndrome diagnosis MRI post-void residual",
+   "relue": false
+  },
+  {
+   "id": "frac-ao-spine",
+   "theme": "fractures",
+   "titre": "Rachis thoraco-lombaire : classification AO Spine",
+   "essentiel": "Trois grands types selon le mécanisme, de la simple compression au déplacement.",
+   "points": [
+    "A : compression du corps vertébral (A3 burst incomplet, A4 burst complet).",
+    "B : rupture de la bande de tension, postérieure ou antérieure.",
+    "C : déplacement ou translation dans n'importe quel plan."
+   ],
+   "piege": "Une lésion ligamentaire postérieure peut passer inaperçue au scanner. Un écart interépineux ou un doute clinique justifie une IRM.",
+   "question": "Que faut-il ajouter au type morphologique pour décider du traitement ?",
+   "reponse": "L'état neurologique (N0 à N4, ou NX si l'examen est impossible) et les modificateurs, comme un doute ligamentaire ou une spondylarthrite.",
+   "source": "Vaccaro AR et al. Spine, 2013.",
+   "recherche": "AOSpine thoracolumbar injury classification Vaccaro",
+   "relue": false
+  },
+  {
+   "id": "anat-canal-carpien",
+   "theme": "anatomie",
+   "titre": "Canal carpien et branche thénarienne",
+   "essentiel": "Le canal contient le nerf médian et neuf tendons fléchisseurs.",
+   "points": [
+    "Toit : le rétinaculum des fléchisseurs.",
+    "Tendons : quatre superficiels, quatre profonds et le long fléchisseur du pouce.",
+    "La branche thénarienne motrice naît souvent au bord distal du rétinaculum, avec de nombreuses variantes."
+   ],
+   "piege": "La branche motrice peut traverser le rétinaculum. L'ouverture se fait sous contrôle de la vue, plutôt du côté ulnaire du nerf médian.",
+   "question": "Pourquoi la sensibilité de la paume est-elle habituellement conservée ?",
+   "reponse": "La branche cutanée palmaire du médian naît avant le canal et passe en surface du rétinaculum.",
+   "source": "Lanz U. J Hand Surg Am, 1977.",
+   "recherche": "median nerve variations carpal tunnel thenar branch Lanz",
+   "relue": false
+  },
+  {
+   "id": "exam-trendelenburg",
+   "theme": "examen",
+   "titre": "Signe de Trendelenburg",
+   "essentiel": "Il recherche une insuffisance des abducteurs de hanche en appui sur une seule jambe.",
+   "points": [
+    "Patient debout, il soulève un pied du sol.",
+    "Normal : le bassin reste horizontal ou monte légèrement du côté levé.",
+    "Positif : le bassin tombe du côté levé ; la hanche en appui est la hanche déficiente."
+   ],
+   "piege": "Une douleur, un mauvais équilibre ou une inclinaison du tronc peuvent fausser le test. Il faut tenir la position assez longtemps, environ 30 secondes.",
+   "question": "Quel nerf commande les moyen et petit fessiers ?",
+   "reponse": "Le nerf glutéal supérieur (L4 à S1), exposé lors des abords latéraux qui remontent trop haut dans le moyen fessier.",
+   "source": "Hardcastle P, Nade S. J Bone Joint Surg Br, 1985.",
+   "recherche": "Trendelenburg test significance Hardcastle Nade",
+   "relue": false
+  },
+  {
+   "id": "imag-c-spine",
+   "theme": "imagerie",
+   "titre": "Rachis cervical : la règle canadienne",
+   "essentiel": "Trois questions pour décider d'une imagerie chez un patient conscient (Glasgow 15) et stable.",
+   "points": [
+    "Facteur de haut risque : 65 ans ou plus, mécanisme dangereux, paresthésies des membres. Si oui : imagerie.",
+    "Facteur de faible risque permettant de tester la mobilité : choc arrière simple, position assise, marche possible, douleur retardée, pas de douleur médiane. Si aucun : imagerie.",
+    "Rotation active de 45 degrés à droite et à gauche. Si impossible : imagerie."
+   ],
+   "piege": "La règle ne s'applique pas à un patient confus, intoxiqué ou instable, ni à l'enfant. On ne teste jamais la rotation avant d'avoir écarté un facteur de haut risque.",
+   "question": "Quelle était sa sensibilité dans l'étude d'origine ?",
+   "reponse": "100 % (IC 95 % : 98 à 100 %) pour les lésions cliniquement importantes, avec une spécificité de 42,5 %.",
+   "source": "Stiell IG et al. JAMA, 2001;286:1841-8.",
+   "recherche": "Canadian C-Spine Rule JAMA 2001",
+   "relue": false
+  },
+  {
+   "id": "tech-haubanage",
+   "theme": "technique",
+   "titre": "Le haubanage",
+   "essentiel": "Placé du côté en traction, le montage limite l'écart du foyer lors du mouvement.",
+   "points": [
+    "Indications classiques : patella et olécrâne à trait transversal simple.",
+    "Deux broches parallèles et un cerclage en huit.",
+    "Condition : une corticale opposée intacte, capable de supporter la compression."
+   ],
+   "piege": "Un foyer comminutif s'effondre sous le hauban : préférer une plaque. Des broches mal enfouies gênent sous la peau et migrent.",
+   "question": "Quelle est la suite opératoire la plus fréquente ?",
+   "reponse": "La gêne liée au matériel, qui conduit souvent à son ablation.",
+   "source": "AO Principles of Fracture Management.",
+   "recherche": "tension band wiring olecranon patella hardware removal",
+   "relue": false
+  },
+  {
+   "id": "etud-white5",
+   "theme": "etudes",
+   "titre": "WHiTE 5 : cimenter l'hémiarthroplastie ?",
+   "essentiel": "Chez les 60 ans et plus, la tige cimentée donne une qualité de vie un peu meilleure à 4 mois et moins de fractures périprothétiques.",
+   "points": [
+    "610 patients avec ciment, 615 avec une tige moderne sans ciment.",
+    "EQ-5D à 4 mois : 0,371 contre 0,315 (différence ajustée 0,055).",
+    "Mortalité à 12 mois : 23,9 % contre 27,8 %, différence non significative."
+   ],
+   "piege": "Le suivi à 4 mois n'était disponible que pour 71,6 % des patients, et l'écart de qualité de vie diminuait à 12 mois.",
+   "question": "Quel risque peropératoire du ciment faut-il anticiper avec l'anesthésiste ?",
+   "reponse": "Le syndrome d'implantation du ciment : hypoxie, hypotension, voire arrêt cardiaque au moment de la cimentation.",
+   "source": "Fernandez MA et al. N Engl J Med, 2022;386:521-30.",
+   "recherche": "WHiTE 5 cemented uncemented hemiarthroplasty NEJM 2022",
+   "relue": false
+  },
+  {
+   "id": "cas-epiphysiolyse",
+   "theme": "cas",
+   "titre": "Cas : l'adolescent qui a mal au genou",
+   "essentiel": "Garçon de 13 ans en surpoids, douleur du genou droit et boiterie depuis trois semaines. Genou normal, hanche limitée en rotation médiale.",
+   "points": [
+    "Diagnostic à évoquer : épiphysiolyse fémorale supérieure.",
+    "Radiographies du bassin de face et de profil des deux hanches.",
+    "Mise en décharge immédiate et avis chirurgical le jour même."
+   ],
+   "piege": "Une douleur de genou chez l'adolescent impose d'examiner la hanche. De face, un glissement débutant peut être très discret.",
+   "question": "Quel signe clinique est évocateur en flexion de hanche ?",
+   "reponse": "Le signe de Drehmann : la hanche part en rotation latérale et en abduction quand on la fléchit.",
+   "source": "Loder RT et al. J Bone Joint Surg Am, 1993.",
+   "recherche": "slipped capital femoral epiphysis knee pain delayed diagnosis",
    "relue": false
   }
  ]
