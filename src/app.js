@@ -1,15 +1,15 @@
 import { Capacitor } from '@capacitor/core';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { App } from '@capacitor/app';
-import { cle, plusJours, planifier, verifier } from './plan.js';
+import { cle, plusJours, planifier, verifier, apprendre, noter, aReviser, prochaineRevision, suivante } from './plan.js';
 
 const HORIZON = 60; // jours de notifications programmés d'avance
 const natif = Capacitor.isNativePlatform();
 const lire = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const ecrire = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* stockage indisponible */ } };
 
-let base, etat = Object.assign({ plan: {}, lues: [], favoris: [], heure: '07:30', notif: false, sync: null }, lire('etat', {}));
-let filtre = '', cherche = '', message = '';
+let base, etat = Object.assign({ plan: {}, lues: [], favoris: [], revisions: {}, heure: '07:30', notif: false, sync: null }, lire('etat', {}));
+let filtre = '', cherche = '', message = '', avis = '';
 const sauver = () => ecrire('etat', etat);
 const $ = id => document.getElementById(id);
 const el = (tag, attr = {}, ...enf) => {
@@ -23,28 +23,63 @@ const theme = f => base.themes.find(t => t.id === f.theme).nom;
 const bascule = (liste, id) => { const i = etat[liste].indexOf(id); i < 0 ? etat[liste].push(id) : etat[liste].splice(i, 1); sauver(); };
 
 // ---------- Vues
-function carte(f, surtitre) {
+const ids = () => base.fiches.map(f => f.id);
+const aRevoir = () => aReviser(etat.revisions, ids(), new Date());
+const jourLong = d => new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).format(d);
+
+// « Marquer comme lu » : la fiche entre en révision, puis on passe à la suivante non lue.
+function marquer(f, ordre) {
+  if (!etat.lues.includes(f.id)) etat.lues.push(f.id);
+  etat.revisions = apprendre(etat.revisions, f.id, new Date());
+  sauver();
+  allerSuivante(f, ordre);
+}
+function allerSuivante(f, ordre) {
+  const s = suivante(ordre, f.id, etat.lues);
+  if (!s || etat.lues.includes(s)) avis = 'Toutes les fiches de la liste sont lues. Le mode Révision les ramènera au bon moment.';
+  if (s) location.hash = '#/fiche/' + s; else afficher();
+}
+function oublier(f) {
+  bascule('lues', f.id);
+  const { [f.id]: _, ...reste } = etat.revisions; etat.revisions = reste;
+  sauver(); afficher();
+}
+
+// mode : { ordre } pour la lecture, { revision: true } pour le mode révision.
+function carte(f, surtitre, mode = { ordre: ids() }) {
   const fav = etat.favoris.includes(f.id);
   const lue = etat.lues.includes(f.id);
   const reponse = el('p', { class: 'reponse', hidden: true }, f.reponse);
-  const bouton = el('button', { class: 'plein', onclick: () => {
-    reponse.hidden = false; bouton.remove();
-    if (!etat.lues.includes(f.id)) { etat.lues.push(f.id); sauver(); majSemaine(); }
-  } }, 'Voir la réponse');
+  const bouton = el('button', { class: 'plein', onclick: () => { reponse.hidden = false; bouton.remove(); } }, 'Voir la réponse');
   const etoile = el('button', { class: 'etoile', 'aria-pressed': String(fav), 'aria-label': 'Favori', onclick: () => {
     bascule('favoris', f.id); etoile.setAttribute('aria-pressed', String(etat.favoris.includes(f.id)));
     etoile.textContent = etat.favoris.includes(f.id) ? '★' : '☆';
   } }, fav ? '★' : '☆');
+  const actions = mode.revision
+    ? el('section', { class: 'actions' }, el('h2', {}, 'Vous vous en souveniez ?'),
+        el('div', { class: 'deux' },
+          el('button', { class: 'plein second', onclick: () => noterFiche(f, false) }, 'À revoir'),
+          el('button', { class: 'plein', onclick: () => noterFiche(f, true) }, 'Je savais')))
+    : el('section', { class: 'actions' },
+        lue ? el('button', { class: 'plein', onclick: () => allerSuivante(f, mode.ordre) }, 'Fiche suivante →')
+            : el('button', { class: 'plein', onclick: () => marquer(f, mode.ordre) }, 'Marquer comme lu'),
+        lue && el('p', { class: 'note' }, 'Lue. ', el('button', { class: 'lien', onclick: () => oublier(f) }, 'Remettre en non lue')));
   return el('article', {},
     el('div', { class: 'tete' }, el('p', { class: 'theme' }, surtitre || theme(f)), etoile),
     el('h1', {}, f.titre),
     el('p', { class: 'essentiel' }, f.essentiel),
     el('ul', { class: 'points' }, f.points.map(p => el('li', {}, p))),
     el('section', { class: 'piege' }, el('h2', {}, 'Piège'), el('p', {}, f.piege)),
-    el('section', { class: 'question' }, el('h2', {}, lue ? 'Question (déjà vue)' : 'Question'), el('p', {}, f.question), bouton, reponse),
+    el('section', { class: 'question' }, el('h2', {}, lue && !mode.revision ? 'Question (déjà vue)' : 'Question'), el('p', {}, f.question), bouton, reponse),
+    actions,
     el('footer', {}, el('p', {}, 'Source : ' + f.source),
       f.recherche && el('a', { href: 'https://pubmed.ncbi.nlm.nih.gov/?term=' + encodeURIComponent(f.recherche), target: '_blank', rel: 'noopener' }, 'Vérifier sur PubMed'),
       !f.relue && el('p', { class: 'arelire' }, 'Fiche rédigée avec une IA, pas encore relue par un médecin.')));
+}
+function noterFiche(f, su) {
+  etat.revisions = noter(etat.revisions, f.id, su, new Date());
+  if (!etat.lues.includes(f.id)) etat.lues.push(f.id);
+  sauver(); afficher();
 }
 function semaine() {
   const auj = new Date(), dim = plusJours(auj, -auj.getDay());
@@ -57,19 +92,46 @@ function semaine() {
 }
 const majSemaine = () => $('rachis')?.replaceWith(semaine());
 
+const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const filtrees = () => base.fiches.filter(f => (!filtre || (filtre === 'favoris' ? etat.favoris.includes(f.id) : f.theme === filtre))
+  && norm([f.titre, f.essentiel, ...f.points, f.piege].join(' ')).includes(norm(cherche)));
+
 const vues = {
   jour() {
     const f = fiche(etat.plan[cle(new Date())]);
-    const date = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
-    return [semaine(), !etat.notif && natif && el('button', { class: 'invite', onclick: activer }, `Recevoir la fiche chaque jour à ${etat.heure}`), carte(f, `${date} · ${theme(f)}`)];
+    const n = aRevoir().length;
+    return [semaine(), !etat.notif && natif && el('button', { class: 'invite', onclick: activer }, `Recevoir la fiche chaque jour à ${etat.heure}`),
+      n > 0 && el('a', { class: 'invite', href: '#/revision' }, n > 1 ? `${n} fiches à réviser aujourd'hui` : '1 fiche à réviser aujourd\'hui'),
+      avis && el('p', { role: 'status', class: 'note' }, avis),
+      carte(f, `${jourLong(new Date())} · ${theme(f)}`)];
   },
-  fiche(id) { const f = fiche(id); return f ? [el('a', { class: 'retour', href: '#/fiches' }, '← Toutes les fiches'), carte(f)] : [el('p', {}, 'Cette fiche n\'existe plus.')]; },
+  fiche(id) {
+    const f = fiche(id);
+    if (!f) return [el('p', {}, 'Cette fiche n\'existe plus.')];
+    // La suivante suit la liste affichée (thème, favoris, recherche) quand la fiche en fait partie.
+    const liste = filtrees().map(x => x.id), ordre = liste.includes(id) ? liste : ids();
+    return [el('a', { class: 'retour', href: '#/fiches' }, '← Toutes les fiches'), avis && el('p', { role: 'status', class: 'note' }, avis), carte(f, null, { ordre })];
+  },
+  revision() {
+    const dues = aRevoir();
+    if (dues.length) {
+      const f = fiche(dues[0]);
+      return [el('h1', {}, 'Révision'),
+        el('p', { class: 'note' }, dues.length > 1 ? `Encore ${dues.length} fiches aujourd'hui.` : 'Dernière fiche pour aujourd\'hui.'),
+        carte(f, theme(f), { revision: true })];
+    }
+    const pro = prochaineRevision(etat.revisions, ids(), new Date());
+    return [el('h1', {}, 'Révision'),
+      el('section', { class: 'bloc' },
+        el('h2', {}, 'Rien à revoir aujourd\'hui'),
+        el('p', {}, pro ? `Prochaine révision le ${jourLong(new Date(pro.d + 'T12:00'))} (${pro.n > 1 ? pro.n + ' fiches' : '1 fiche'}).`
+          : 'Marquez des fiches comme lues : elles reviendront ici pour les retenir.')),
+      el('p', { class: 'note' }, 'Une fiche lue revient 3 jours plus tard. Chaque « Je savais » l\'espace davantage (7, 14, 30 puis 60 jours). « À revoir » la ramène le lendemain.')];
+  },
   fiches() {
     const liste = el('ul', { class: 'liste' });
-    const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
     const remplir = () => {
-      const r = base.fiches.filter(f => (!filtre || (filtre === 'favoris' ? etat.favoris.includes(f.id) : f.theme === filtre))
-        && norm([f.titre, f.essentiel, ...f.points, f.piege].join(' ')).includes(norm(cherche)));
+      const r = filtrees();
       liste.replaceChildren(...(r.length ? r.map(f => el('li', {}, el('a', { href: '#/fiche/' + f.id }, el('strong', {}, f.titre),
         el('span', {}, theme(f) + (etat.lues.includes(f.id) ? ' · lue' : '') + (etat.favoris.includes(f.id) ? ' · ★' : ''))))) : [el('li', { class: 'vide' }, 'Aucune fiche ne correspond.')]));
     };
@@ -99,6 +161,9 @@ function afficher() {
   const [, vue = 'jour', arg] = (location.hash || '#/jour').split('/');
   const v = vues[vue] ? vue : 'jour';
   $('contenu').replaceChildren(...vues[v](arg && decodeURIComponent(arg)).filter(Boolean));
+  avis = '';
+  const n = aRevoir().length, lienRev = document.querySelector('nav [data-vue="revision"]');
+  if (lienRev) { lienRev.textContent = n ? `Révision (${n})` : 'Révision'; lienRev.setAttribute('aria-label', n ? `Révision, ${n} à revoir` : 'Révision'); }
   document.querySelectorAll('nav a').forEach(a => a.dataset.vue === (v === 'fiche' ? 'fiches' : v) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   scrollTo(0, 0);
 }
@@ -158,6 +223,9 @@ async function demarrer() {
   base = verifier(await (await fetch('fiches.json')).json());
   try { const s = verifier(lire('base', null)); if (s.version >= base.version) base = s; } catch { /* pas encore de version téléchargée */ }
   replanifier();
+  // Fiches lues avant cette version : elles entrent en révision à partir d'aujourd'hui.
+  for (const id of etat.lues) etat.revisions = apprendre(etat.revisions, id, new Date());
+  sauver();
   if (natif) {
     await LocalNotifications.createChannel({ id: 'fiche', name: 'Fiche du jour', importance: 4 }).catch(() => {});
     LocalNotifications.addListener('localNotificationActionPerformed', a => { const id = a.notification.extra?.fiche; if (id) location.hash = '#/fiche/' + id; });

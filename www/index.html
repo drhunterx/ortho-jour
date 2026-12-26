@@ -49,11 +49,16 @@ nav{position:fixed;inset:auto 0 0;display:flex;background:var(--carte);border-to
 nav a{flex:1;min-height:60px;display:grid;place-items:center;text-decoration:none;color:var(--gris);border-top:3px solid transparent}
 nav a[aria-current]{color:var(--iode);font-weight:700;border-color:var(--iode)}
 [hidden]{display:none}.reponse{font-size:18px}
+.actions{border-top:1px solid var(--trait);padding-top:16px;margin-top:16px}
+.deux{display:flex;gap:8px}.deux>*{flex:1}
+.plein.second{background:var(--carte);color:var(--os);border:2px solid var(--os)}
+a.invite{display:grid;place-items:center;text-decoration:none;text-align:center}
+.lien{border:0;background:none;padding:8px 0;color:var(--os);text-decoration:underline;min-height:44px}
 </style>
 </head>
 <body>
 <main id="contenu">Chargement…</main>
-<nav aria-label="Principale"><a href="#/jour" data-vue="jour">Aujourd'hui</a><a href="#/fiches" data-vue="fiches">Fiches</a><a href="#/reglages" data-vue="reglages">Réglages</a></nav>
+<nav aria-label="Principale"><a href="#/jour" data-vue="jour">Aujourd'hui</a><a href="#/fiches" data-vue="fiches">Fiches</a><a href="#/revision" data-vue="revision">Révision</a><a href="#/reglages" data-vue="reglages">Réglages</a></nav>
 <script src="config.js"></script>
 <script src="app.js"></script>
 </body>

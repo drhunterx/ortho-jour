@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
     paths-ignore: ['www/fiches.json', '**.md']
+  # Une demande de modification fabrique un APK d'essai, sans publier de version.
+  pull_request:
+    paths-ignore: ['www/fiches.json', '**.md']
 permissions:
   contents: write
 jobs:
@@ -17,7 +20,7 @@ jobs:
         with: { distribution: temurin, java-version: 21 }
       - name: Adresse des mises à jour
         run: |
-          echo "window.ORTHO_CONFIG = { url: 'https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}/www/fiches.json' };" > www/config.js
+          echo "window.ORTHO_CONFIG = { url: 'https://raw.githubusercontent.com/${{ github.repository }}/${{ github.event.repository.default_branch }}/www/fiches.json' };" > www/config.js
       - run: npm ci
       - run: npm test
       - run: npm run build
@@ -29,7 +32,15 @@ jobs:
           sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"1.${{ github.run_number }}\"/" android/app/build.gradle
       - name: Compilation
         run: cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+      - name: APK d'essai
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ortho-du-jour-essai
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
       - name: Publication
+        if: github.event_name != 'pull_request'
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           cp android/app/build/outputs/apk/debug/app-debug.apk ortho-du-jour.apk
