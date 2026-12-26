@@ -1,0 +1,768 @@
+{
+ "version": 1,
+ "maj": "2026-12-26",
+ "themes": [
+  {
+   "id": "fractures",
+   "jour": 0,
+   "nom": "Fractures et classifications"
+  },
+  {
+   "id": "anatomie",
+   "jour": 1,
+   "nom": "Anatomie et voies d'abord"
+  },
+  {
+   "id": "examen",
+   "jour": 2,
+   "nom": "Examen clinique"
+  },
+  {
+   "id": "imagerie",
+   "jour": 3,
+   "nom": "Imagerie et pièges"
+  },
+  {
+   "id": "technique",
+   "jour": 4,
+   "nom": "Technique et implants"
+  },
+  {
+   "id": "etudes",
+   "jour": 5,
+   "nom": "Études marquantes"
+  },
+  {
+   "id": "cas",
+   "jour": 6,
+   "nom": "Cas cliniques"
+  }
+ ],
+ "fiches": [
+  {
+   "id": "frac-garden",
+   "theme": "fractures",
+   "titre": "Col du fémur : classification de Garden",
+   "essentiel": "Garden décrit le déplacement cervical sur la radiographie de face et oriente entre ostéosynthèse et arthroplastie.",
+   "points": [
+    "I : fracture incomplète ou engrenée en valgus.",
+    "II : complète, non déplacée.",
+    "III : complète, déplacement partiel, tête en varus.",
+    "IV : complète, déplacement total."
+   ],
+   "piege": "La reproductibilité entre les quatre stades est médiocre. En pratique, on retient surtout non déplacée (I-II) ou déplacée (III-IV). Le profil reste nécessaire : une bascule postérieure peut passer inaperçue de face.",
+   "question": "Pourquoi le déplacement augmente-t-il le risque de nécrose de la tête ?",
+   "reponse": "Il peut léser les vaisseaux rétinaculaires issus surtout de l'artère circonflexe fémorale médiale, principale source artérielle de la tête chez l'adulte.",
+   "source": "Garden RS. J Bone Joint Surg Br, 1961.",
+   "recherche": "Garden classification femoral neck fracture reliability",
+   "relue": false
+  },
+  {
+   "id": "frac-gustilo",
+   "theme": "fractures",
+   "titre": "Fractures ouvertes : Gustilo-Anderson",
+   "essentiel": "La classification repose sur l'énergie, l'atteinte des parties molles et la contamination, pas seulement sur la taille de la plaie.",
+   "points": [
+    "I : plaie de moins de 1 cm, propre.",
+    "II : plaie de plus de 1 cm, sans dégâts étendus des parties molles.",
+    "IIIA : dégâts étendus, mais couverture de l'os possible.",
+    "IIIB : os exposé nécessitant un geste de couverture.",
+    "IIIC : lésion artérielle nécessitant une réparation."
+   ],
+   "piege": "Le grade définitif se donne au bloc, après parage. Une petite plaie sur un traumatisme à haute énergie n'est pas un type I.",
+   "question": "Quelle mesure précoce ne doit pas attendre le bloc ?",
+   "reponse": "L'antibioprophylaxie intraveineuse : le standard britannique BOAST recommande de la donner dès que possible, idéalement dans l'heure suivant le traumatisme.",
+   "source": "Gustilo RB, Anderson JT. J Bone Joint Surg Am, 1976 ; BOAST Open Fractures, 2017.",
+   "recherche": "Gustilo Anderson classification open fractures",
+   "relue": false
+  },
+  {
+   "id": "frac-schatzker",
+   "theme": "fractures",
+   "titre": "Plateaux tibiaux : Schatzker",
+   "essentiel": "Six types, du plateau latéral isolé aux fractures à dissociation métaphyso-diaphysaire.",
+   "points": [
+    "I : séparation latérale pure.",
+    "II : séparation-enfoncement latéral.",
+    "III : enfoncement latéral pur.",
+    "IV : plateau médial.",
+    "V : bicondylienne.",
+    "VI : dissociation entre métaphyse et diaphyse."
+   ],
+   "piege": "Le type IV peut correspondre à une fracture-luxation du genou : chercher une lésion vasculaire et une atteinte du nerf fibulaire commun.",
+   "question": "Quel examen complète les radiographies avant la chirurgie ?",
+   "reponse": "Le scanner, qui précise les traits, l'enfoncement et les fragments postérieurs. En cas de fixateur externe temporaire, il est souvent plus utile après la mise en traction.",
+   "source": "Schatzker J et al. Clin Orthop Relat Res, 1979.",
+   "recherche": "Schatzker classification tibial plateau fracture CT",
+   "relue": false
+  },
+  {
+   "id": "frac-weber",
+   "theme": "fractures",
+   "titre": "Malléole latérale : Danis-Weber",
+   "essentiel": "On situe la fracture de la fibula par rapport à la syndesmose.",
+   "points": [
+    "A : sous la syndesmose.",
+    "B : au niveau de la syndesmose, stabilité variable.",
+    "C : au-dessus, lésion syndesmotique fréquente."
+   ],
+   "piege": "Weber B ne veut pas dire stable. La stabilité dépend surtout du compartiment médial : des clichés en charge ou en contrainte aident à trancher.",
+   "question": "Une fracture haute de la fibula associée à une douleur médiale de cheville évoque quoi ?",
+   "reponse": "Une fracture de Maisonneuve : il faut radiographier toute la jambe et rechercher une instabilité de la syndesmose.",
+   "source": "AO Surgery Reference, fractures malléolaires.",
+   "recherche": "Weber B ankle fracture stability weight bearing radiographs",
+   "relue": false
+  },
+  {
+   "id": "frac-salter",
+   "theme": "fractures",
+   "titre": "Cartilage de croissance : Salter-Harris",
+   "essentiel": "Cinq types selon le trajet de la fracture par rapport à la physe.",
+   "points": [
+    "I : à travers la physe.",
+    "II : physe et métaphyse, le plus fréquent.",
+    "III : physe et épiphyse, donc articulaire.",
+    "IV : métaphyse, physe et épiphyse.",
+    "V : écrasement de la physe."
+   ],
+   "piege": "Un type I non déplacé peut avoir une radiographie normale. Le type V est souvent reconnu après coup, devant un trouble de croissance.",
+   "question": "Quels types exigent la réduction la plus précise, et pourquoi ?",
+   "reponse": "Les types III et IV : ils touchent la surface articulaire et la physe, avec un risque d'incongruence et d'épiphysiodèse.",
+   "source": "Salter RB, Harris WR. J Bone Joint Surg Am, 1963.",
+   "recherche": "Salter-Harris fracture growth arrest",
+   "relue": false
+  },
+  {
+   "id": "frac-gartland",
+   "theme": "fractures",
+   "titre": "Supracondylienne de l'enfant : Gartland",
+   "essentiel": "Fracture classique du coude de l'enfant, le plus souvent en extension.",
+   "points": [
+    "I : non ou très peu déplacée.",
+    "II : déplacée, corticale postérieure en continuité.",
+    "III : déplacement complet, sans contact cortical."
+   ],
+   "piege": "Une main rose sans pouls reste une situation vasculaire à surveiller de près. Une main blanche et sans pouls est une urgence chirurgicale.",
+   "question": "Quel nerf est classiquement atteint dans la forme en extension, et comment le tester ?",
+   "reponse": "Le nerf interosseux antérieur, branche du médian : demander de faire un « O » avec le pouce et l'index.",
+   "source": "Gartland JJ. Surg Gynecol Obstet, 1959.",
+   "recherche": "supracondylar humerus fracture children pink pulseless hand",
+   "relue": false
+  },
+  {
+   "id": "anat-tete-femorale",
+   "theme": "anatomie",
+   "titre": "Vascularisation de la tête fémorale",
+   "essentiel": "Chez l'adulte, l'artère circonflexe fémorale médiale est la source dominante.",
+   "points": [
+    "Sa branche profonde donne les vaisseaux rétinaculaires postéro-supérieurs.",
+    "Ces vaisseaux longent le col, sous la synoviale.",
+    "L'artère du ligament rond a une contribution généralement faible chez l'adulte."
+   ],
+   "piege": "Lors d'un abord postérieur conservateur, il faut protéger la branche profonde près du carré fémoral et de l'obturateur externe.",
+   "question": "Quel muscle protège la branche profonde lors d'une luxation de hanche ?",
+   "reponse": "L'obturateur externe : tant qu'il est intact, il limite l'étirement du vaisseau.",
+   "source": "Gautier E et al. J Bone Joint Surg Br, 2000.",
+   "recherche": "medial femoral circumflex artery anatomy surgical implications Gautier",
+   "relue": false
+  },
+  {
+   "id": "anat-nerf-radial",
+   "theme": "anatomie",
+   "titre": "Nerf radial et diaphyse humérale",
+   "essentiel": "Le nerf croise la face postérieure de l'humérus, puis traverse le septum intermusculaire latéral.",
+   "points": [
+    "Il est vulnérable dans les fractures du tiers moyen et du tiers distal.",
+    "Tester l'extension du poignet, des doigts et du pouce.",
+    "Tester la sensibilité de la première commissure dorsale."
+   ],
+   "piege": "L'examen doit être noté avant toute réduction ou immobilisation, puis répété après.",
+   "question": "Paralysie radiale d'emblée sur une fracture fermée : exploration systématique ?",
+   "reponse": "Non, en général. La récupération spontanée est fréquente et une surveillance initiale est habituelle. Une fracture ouverte ou une autre indication opératoire modifie la décision.",
+   "source": "Shao YC et al. J Bone Joint Surg Br, 2005 (revue systématique).",
+   "recherche": "radial nerve palsy humeral shaft fracture systematic review",
+   "relue": false
+  },
+  {
+   "id": "anat-delto-pectorale",
+   "theme": "anatomie",
+   "titre": "Voie delto-pectorale",
+   "essentiel": "Voie antérieure de l'épaule, entre deltoïde (nerf axillaire) et grand pectoral (nerfs pectoraux).",
+   "points": [
+    "Repère de l'intervalle : la veine céphalique.",
+    "Le tendon conjoint est récliné médialement avec douceur.",
+    "Le subscapulaire donne accès à l'articulation."
+   ],
+   "piege": "Une traction forte sur le tendon conjoint menace le nerf musculo-cutané. Le nerf axillaire passe au bord inférieur du subscapulaire.",
+   "question": "Quel geste de position détend le nerf axillaire pendant l'abord ?",
+   "reponse": "L'adduction et la rotation latérale du bras, qui éloignent le nerf du champ opératoire.",
+   "source": "Hoppenfeld S. Surgical Exposures in Orthopaedics.",
+   "recherche": "deltopectoral approach axillary nerve musculocutaneous nerve",
+   "relue": false
+  },
+  {
+   "id": "anat-henry",
+   "theme": "anatomie",
+   "titre": "Voie de Henry à l'avant-bras",
+   "essentiel": "Voie antérieure du radius, extensible du coude au poignet.",
+   "points": [
+    "En proximal : entre brachio-radial et rond pronateur.",
+    "En distal : entre brachio-radial et fléchisseur radial du carpe.",
+    "Protéger l'artère radiale et la branche superficielle du nerf radial."
+   ],
+   "piege": "En proximal, le nerf interosseux postérieur traverse le supinateur et se trouve exposé.",
+   "question": "Quelle position de l'avant-bras protège ce nerf en voie antérieure proximale ?",
+   "reponse": "La supination : elle déplace le nerf interosseux postérieur en dehors et en arrière, loin du champ. C'est la pronation qui le protège dans les voies latérales et postérieures.",
+   "source": "Hoppenfeld S. Surgical Exposures in Orthopaedics.",
+   "recherche": "Henry approach radius posterior interosseous nerve supination",
+   "relue": false
+  },
+  {
+   "id": "anat-loges-jambe",
+   "theme": "anatomie",
+   "titre": "Les quatre loges de la jambe",
+   "essentiel": "Antérieure, latérale, postérieure superficielle et postérieure profonde.",
+   "points": [
+    "Antérieure : nerf fibulaire profond, sensibilité de la première commissure.",
+    "Latérale : nerf fibulaire superficiel, dos du pied.",
+    "Postérieure superficielle : nerf sural, bord latéral du pied.",
+    "Postérieure profonde : nerf tibial, plante du pied."
+   ],
+   "piege": "La loge postérieure profonde est la plus souvent insuffisamment ouverte lors d'une fasciotomie.",
+   "question": "Quel mouvement passif étire la loge antérieure ?",
+   "reponse": "La flexion plantaire des orteils et de la cheville. Une douleur disproportionnée à l'étirement est un signe d'alerte de syndrome des loges.",
+   "source": "AO Surgery Reference, syndrome des loges de jambe.",
+   "recherche": "leg compartment anatomy fasciotomy deep posterior compartment",
+   "relue": false
+  },
+  {
+   "id": "anat-nerf-axillaire",
+   "theme": "anatomie",
+   "titre": "Nerf axillaire et voie transdeltoïdienne",
+   "essentiel": "Le nerf contourne le col chirurgical de l'humérus et chemine à la face profonde du deltoïde.",
+   "points": [
+    "Il passe en moyenne à 5 à 7 cm sous l'acromion.",
+    "Il innerve le deltoïde et le petit rond.",
+    "Territoire sensitif : moignon de l'épaule."
+   ],
+   "piege": "Cette distance varie selon la taille et la position du bras : ce n'est pas une zone de sécurité absolue.",
+   "question": "Une sensibilité normale du moignon exclut-elle une lésion axillaire ?",
+   "reponse": "Non. Il faut aussi tester la contraction du deltoïde, même isométrique, avant et après réduction d'une luxation.",
+   "source": "Hoppenfeld S. Surgical Exposures in Orthopaedics.",
+   "recherche": "axillary nerve distance acromion deltoid split",
+   "relue": false
+  },
+  {
+   "id": "exam-lachman",
+   "theme": "examen",
+   "titre": "Test de Lachman",
+   "essentiel": "Le test clinique de référence pour une rupture du ligament croisé antérieur.",
+   "points": [
+    "Genou fléchi à 20-30 degrés.",
+    "Une main stabilise le fémur, l'autre tracte le tibia vers l'avant.",
+    "Noter l'amplitude et surtout la qualité de l'arrêt, toujours en comparant les deux côtés."
+   ],
+   "piege": "Une rupture du croisé postérieur peut donner un faux positif : le tibia part d'une position déjà reculée.",
+   "question": "Quel test est plus spécifique, mais difficile à réaliser chez un patient douloureux ?",
+   "reponse": "Le pivot shift (ressaut rotatoire), dont la sensibilité est nettement meilleure sous anesthésie.",
+   "source": "Benjaminse A et al. J Orthop Sports Phys Ther, 2006 (méta-analyse).",
+   "recherche": "Lachman pivot shift diagnostic accuracy meta-analysis",
+   "relue": false
+  },
+  {
+   "id": "exam-ottawa",
+   "theme": "examen",
+   "titre": "Règles d'Ottawa pour la cheville",
+   "essentiel": "Elles indiquent quand radiographier une cheville ou un pied traumatisé.",
+   "points": [
+    "Cheville : douleur malléolaire avec douleur osseuse au bord postérieur ou à la pointe d'une malléole, sur les 6 cm distaux.",
+    "Pied : douleur du médio-pied avec douleur osseuse à la base du cinquième métatarsien ou au naviculaire.",
+    "Dans les deux cas : impossibilité de faire quatre pas juste après le traumatisme et aux urgences."
+   ],
+   "piege": "Prudence si le patient est intoxiqué, peu coopérant, s'il a une neuropathie ou une autre lésion douloureuse.",
+   "question": "Leur force principale : sensibilité ou spécificité ?",
+   "reponse": "La sensibilité. Elles servent à écarter une fracture ; leur spécificité est modeste.",
+   "source": "Stiell IG et al. Ann Emerg Med, 1992 ; Bachmann LM et al. BMJ, 2003.",
+   "recherche": "Ottawa ankle rules sensitivity systematic review",
+   "relue": false
+  },
+  {
+   "id": "exam-thompson",
+   "theme": "examen",
+   "titre": "Rupture d'Achille : test de Thompson",
+   "essentiel": "Patient à plat ventre, pieds hors de la table : on comprime le mollet.",
+   "points": [
+    "Normal : flexion plantaire passive.",
+    "Positif : absence de mouvement du pied.",
+    "Associer la recherche d'une encoche et d'une perte de l'équin physiologique."
+   ],
+   "piege": "Le patient peut garder une flexion plantaire active grâce aux autres fléchisseurs : ce n'est pas un argument contre la rupture.",
+   "question": "Quels signes composent la triade de Simmonds ?",
+   "reponse": "L'attitude anormale du pied au repos, l'encoche palpable et l'absence de réponse à la compression du mollet.",
+   "source": "Maffulli N. Am J Sports Med, 1998.",
+   "recherche": "Achilles tendon rupture clinical diagnosis Thompson test",
+   "relue": false
+  },
+  {
+   "id": "exam-coiffe",
+   "theme": "examen",
+   "titre": "Tester la coiffe des rotateurs",
+   "essentiel": "On examine chaque tendon séparément, en distinguant douleur et vraie faiblesse.",
+   "points": [
+    "Supra-épineux : test de Jobe.",
+    "Infra-épineux : rotation latérale contrariée, coude au corps.",
+    "Subscapulaire : lift-off, belly-press ou bear-hug.",
+    "Petit rond : signe du clairon (hornblower)."
+   ],
+   "piege": "Un test douloureux sans perte de force n'affirme pas une rupture. Une raideur passive doit faire penser à une capsulite ou à une omarthrose.",
+   "question": "Quel mouvement passif est typiquement limité dans la capsulite rétractile ?",
+   "reponse": "La rotation latérale, coude au corps, avec des radiographies habituellement sans arthrose.",
+   "source": "Hermans J et al. JAMA, 2013 (Rational Clinical Examination).",
+   "recherche": "rotator cuff disease rational clinical examination JAMA",
+   "relue": false
+  },
+  {
+   "id": "exam-kanavel",
+   "theme": "examen",
+   "titre": "Signes de Kanavel",
+   "essentiel": "Quatre signes évoquent un phlegmon de la gaine des fléchisseurs.",
+   "points": [
+    "Doigt en légère flexion.",
+    "Gonflement fusiforme de tout le doigt.",
+    "Douleur sur le trajet de la gaine.",
+    "Douleur à l'extension passive."
+   ],
+   "piege": "Les quatre signes ne sont pas toujours présents, surtout au début. Leur absence partielle n'exclut pas l'infection.",
+   "question": "Pourquoi est-ce une urgence ?",
+   "reponse": "L'infection sous pression menace la vascularisation et le glissement du tendon, avec un risque de nécrose et de raideur définitive.",
+   "source": "Kennedy CD et al. Clin Orthop Relat Res, 2016.",
+   "recherche": "Kanavel signs pyogenic flexor tenosynovitis",
+   "relue": false
+  },
+  {
+   "id": "exam-radiculaire",
+   "theme": "examen",
+   "titre": "L4, L5 ou S1 ?",
+   "essentiel": "Trois repères rapides pour une radiculalgie du membre inférieur.",
+   "points": [
+    "L4 : extension du genou, réflexe rotulien, face médiale de jambe.",
+    "L5 : extension du gros orteil, dos du pied, pas de réflexe usuel fiable.",
+    "S1 : flexion plantaire, réflexe achilléen, bord latéral du pied."
+   ],
+   "piege": "Un pied tombant n'est pas toujours radiculaire. Une faiblesse de l'inversion oriente vers L5 plutôt que vers le nerf fibulaire commun.",
+   "question": "Quelle racine une hernie L4-L5 postéro-latérale comprime-t-elle le plus souvent ?",
+   "reponse": "La racine L5, qui descend devant le disque. Une hernie foraminale au même étage touche plutôt L4.",
+   "source": "Magee DJ. Orthopedic Physical Assessment.",
+   "recherche": "L5 radiculopathy peroneal neuropathy foot drop inversion",
+   "relue": false
+  },
+  {
+   "id": "imag-scaphoide",
+   "theme": "imagerie",
+   "titre": "Scaphoïde : la radiographie normale",
+   "essentiel": "Une radiographie initiale normale n'élimine pas une fracture du scaphoïde.",
+   "points": [
+    "Rechercher une douleur dans la tabatière et sur le tubercule du scaphoïde.",
+    "Demander des incidences dédiées.",
+    "Si le doute persiste : immobiliser, puis IRM ou nouvelle évaluation à 10-14 jours."
+   ],
+   "piege": "Le pôle proximal reçoit son sang de façon rétrograde : le retard diagnostique expose à la pseudarthrose et à la nécrose.",
+   "question": "Que veut dire vascularisation rétrograde ?",
+   "reponse": "Les principales branches entrent dans la partie distale et dorsale de l'os, puis remontent vers le pôle proximal. Une fracture peut donc interrompre cet apport.",
+   "source": "Gelberman RH, Menon J. J Hand Surg Am, 1980.",
+   "recherche": "suspected scaphoid fracture MRI normal radiograph",
+   "relue": false
+  },
+  {
+   "id": "imag-luxation-post",
+   "theme": "imagerie",
+   "titre": "Luxation postérieure de l'épaule",
+   "essentiel": "Lésion rare et souvent manquée, classique après une crise convulsive ou une électrisation.",
+   "points": [
+    "Bras bloqué en rotation médiale.",
+    "Perte de la rotation latérale active et passive.",
+    "De face : tête en « ampoule électrique », parfois presque normale."
+   ],
+   "piege": "Un cliché de face isolé ne suffit pas. Il faut une incidence axillaire, un profil de Lamy ou un scanner.",
+   "question": "Quelle lésion osseuse de la tête humérale est associée ?",
+   "reponse": "L'encoche antéro-médiale, dite lésion de Hill-Sachs inversée ou de McLaughlin.",
+   "source": "Rouleau DM, Hebert-Davies J. J Orthop Trauma, 2012.",
+   "recherche": "posterior shoulder dislocation missed diagnosis imaging",
+   "relue": false
+  },
+  {
+   "id": "imag-lisfranc",
+   "theme": "imagerie",
+   "titre": "Ne pas manquer un Lisfranc",
+   "essentiel": "L'alignement du médio-pied se vérifie incidence par incidence.",
+   "points": [
+    "Face : bord médial du 2e métatarsien aligné avec le cunéiforme intermédiaire.",
+    "Oblique : bord médial du 4e métatarsien aligné avec le cuboïde.",
+    "Profil : pas de marche dorsale."
+   ],
+   "piege": "Des clichés sans charge peuvent être normaux. Une ecchymose plantaire du médio-pied est très évocatrice.",
+   "question": "Que relie le ligament de Lisfranc ?",
+   "reponse": "Le cunéiforme médial à la base du 2e métatarsien.",
+   "source": "AO Surgery Reference, lésions de Lisfranc.",
+   "recherche": "Lisfranc injury weight bearing radiograph missed diagnosis",
+   "relue": false
+  },
+  {
+   "id": "imag-monteggia",
+   "theme": "imagerie",
+   "titre": "Monteggia et Galeazzi",
+   "essentiel": "Devant une fracture d'un seul os de l'avant-bras, on regarde les articulations sus et sous-jacentes.",
+   "points": [
+    "Monteggia : fracture de l'ulna et luxation de la tête radiale.",
+    "Galeazzi : fracture du radius et lésion de la radio-ulnaire distale."
+   ],
+   "piege": "Sur toutes les incidences, l'axe du radius proximal doit passer par le capitulum. Si ce n'est pas le cas, la tête radiale est luxée.",
+   "question": "Quel nerf peut être atteint dans une lésion de Monteggia ?",
+   "reponse": "Le nerf interosseux postérieur : rechercher un déficit d'extension des doigts et du pouce.",
+   "source": "AO Surgery Reference, fractures de l'avant-bras.",
+   "recherche": "Monteggia fracture radiocapitellar line missed",
+   "relue": false
+  },
+  {
+   "id": "imag-fat-pad",
+   "theme": "imagerie",
+   "titre": "Coude : le signe du coussinet graisseux",
+   "essentiel": "Un coussinet graisseux postérieur visible sur un profil strict traduit un épanchement articulaire.",
+   "points": [
+    "Après un traumatisme, il fait suspecter une fracture occulte.",
+    "Chez l'adulte : penser à la tête radiale.",
+    "Chez l'enfant : penser à la supracondylienne."
+   ],
+   "piege": "Un coussinet antérieur fin peut être normal. C'est son soulèvement « en voile » qui est anormal.",
+   "question": "Quelle ligne vérifier sur le profil d'un coude d'enfant ?",
+   "reponse": "La ligne humérale antérieure, qui coupe normalement le capitulum, le plus souvent en son tiers moyen (plus variable chez le jeune enfant).",
+   "source": "Skaggs DL, Mirzayan R. J Bone Joint Surg Am, 1999.",
+   "recherche": "posterior fat pad sign occult elbow fracture children",
+   "relue": false
+  },
+  {
+   "id": "imag-col-occulte",
+   "theme": "imagerie",
+   "titre": "Fracture occulte de la hanche",
+   "essentiel": "Un patient âgé qui ne peut plus marcher après une chute garde une fracture suspecte malgré des clichés normaux.",
+   "points": [
+    "Refaire une face en rotation médiale et un profil correct.",
+    "L'IRM est l'examen de référence.",
+    "Le scanner est une alternative si l'IRM est impossible ou trop tardive."
+   ],
+   "piege": "Remettre le patient en charge sur la foi d'une radiographie normale peut transformer une fracture non déplacée en fracture déplacée.",
+   "question": "Quelles autres lésions faut-il chercher ?",
+   "reponse": "Une fracture du cadre obturateur, du sacrum, du grand trochanter ou de l'acétabulum.",
+   "source": "NICE CG124, Hip fracture: management.",
+   "recherche": "occult hip fracture MRI CT normal radiograph",
+   "relue": false
+  },
+  {
+   "id": "tech-tad",
+   "theme": "technique",
+   "titre": "Distance pointe-apex",
+   "essentiel": "Elle mesure la position de la vis céphalique dans les fractures trochantériennes.",
+   "points": [
+    "Somme des distances entre la pointe de la vis et l'apex de la tête, de face et de profil.",
+    "Corriger selon l'agrandissement radiographique.",
+    "Objectif classique : moins de 25 mm."
+   ],
+   "piege": "Une bonne distance ne compense pas une réduction en varus. La qualité de la réduction reste le premier objectif.",
+   "question": "Quelle complication cherche-t-on à éviter ?",
+   "reponse": "Le balayage de la vis hors de la tête (cut-out).",
+   "source": "Baumgaertner MR et al. J Bone Joint Surg Am, 1995.",
+   "recherche": "tip-apex distance cut-out Baumgaertner",
+   "relue": false
+  },
+  {
+   "id": "tech-stabilite",
+   "theme": "technique",
+   "titre": "Stabilité absolue ou relative",
+   "essentiel": "Le type de montage détermine le mode de consolidation.",
+   "points": [
+    "Absolue : aucun mouvement au foyer sous charge physiologique, consolidation directe, sans cal visible.",
+    "Relative : micromouvements contrôlés, consolidation avec cal.",
+    "Fracture articulaire : réduction anatomique et stabilité absolue.",
+    "Diaphyse comminutive : axe, longueur et rotation, stabilité relative."
+   ],
+   "piege": "Un trait simple laissé avec un écart et fixé par un montage trop rigide risque la pseudarthrose.",
+   "question": "Un clou centromédullaire verrouillé donne quelle stabilité ?",
+   "reponse": "Une stabilité relative, avec formation d'un cal.",
+   "source": "AO Principles of Fracture Management.",
+   "recherche": "absolute relative stability fracture healing strain theory",
+   "relue": false
+  },
+  {
+   "id": "tech-vis-traction",
+   "theme": "technique",
+   "titre": "La vis de traction",
+   "essentiel": "Elle comprime deux fragments en ne prenant que dans le second.",
+   "points": [
+    "Trou de glissement dans la première corticale, au diamètre du filetage.",
+    "Trou fileté dans la seconde corticale.",
+    "Direction idéale : perpendiculaire au trait."
+   ],
+   "piege": "Une vis de traction isolée résiste mal à la flexion et à la rotation. Sur une diaphyse, on la protège par une plaque de neutralisation.",
+   "question": "Avec une vis corticale de 3,5 mm, quels sont les deux diamètres de mèche classiques ?",
+   "reponse": "3,5 mm pour le trou de glissement et 2,5 mm pour le trou fileté. Toujours vérifier avec l'ancillaire utilisé.",
+   "source": "AO Principles of Fracture Management.",
+   "recherche": "lag screw technique interfragmentary compression",
+   "relue": false
+  },
+  {
+   "id": "tech-clou-tibial",
+   "theme": "technique",
+   "titre": "Point d'entrée du clou tibial",
+   "essentiel": "Le bon point d'entrée évite l'essentiel des défauts d'axe des fractures proximales.",
+   "points": [
+    "De face : juste en dedans de l'épine tibiale latérale.",
+    "De profil : au bord antérieur de la surface articulaire.",
+    "Dans l'axe du canal sur les deux incidences."
+   ],
+   "piege": "Dans les fractures proximales, la déformation typique est le valgus avec flessum du foyer. Vis de blocage (Poller) et abord suprapatellaire aident à la contrôler.",
+   "question": "Quelle plainte est la plus fréquente après enclouage du tibia ?",
+   "reponse": "La douleur antérieure de genou, à annoncer au patient avant l'intervention.",
+   "source": "AO Surgery Reference, enclouage du tibia.",
+   "recherche": "tibial nail entry point proximal tibia malalignment",
+   "relue": false
+  },
+  {
+   "id": "tech-damage-control",
+   "theme": "technique",
+   "titre": "Damage control orthopédique",
+   "essentiel": "Chez le patient instable, on stabilise vite et on reporte la chirurgie définitive.",
+   "points": [
+    "Fixateur externe rapide.",
+    "Contrôle de l'hémorragie et de la contamination.",
+    "Réanimation, puis fixation définitive après correction physiologique."
+   ],
+   "piege": "Le choix se fait sur l'état du patient (lactate, température, coagulation, fonction respiratoire), pas sur la seule fracture.",
+   "question": "Quelle triade signale un patient à risque vital ?",
+   "reponse": "Hypothermie, acidose et coagulopathie.",
+   "source": "Pape HC et al. J Trauma, 2002.",
+   "recherche": "damage control orthopaedics early appropriate care femur",
+   "relue": false
+  },
+  {
+   "id": "tech-plaque-verrouillee",
+   "theme": "technique",
+   "titre": "Plaque verrouillée : bon usage",
+   "essentiel": "La vis se bloque dans la plaque : le montage fonctionne comme un fixateur interne.",
+   "points": [
+    "Utile dans l'os porotique et les fractures métaphysaires.",
+    "La plaque n'a pas besoin d'être plaquée contre l'os.",
+    "Une plaque longue et des vis bien réparties diminuent la raideur excessive."
+   ],
+   "piege": "Une vis verrouillée ne rapproche ni l'os de la plaque ni les fragments. Il faut réduire avant de verrouiller.",
+   "question": "Dans quel ordre placer les vis d'un montage mixte ?",
+   "reponse": "La compression d'abord avec les vis standards, le verrouillage ensuite.",
+   "source": "AO Principles of Fracture Management.",
+   "recherche": "locking plate principles hybrid fixation nonunion",
+   "relue": false
+  },
+  {
+   "id": "etud-faith",
+   "theme": "etudes",
+   "titre": "FAITH : vis-plaque ou vis multiples ?",
+   "essentiel": "Dans les fractures du col fixées chez les 50 ans et plus, le taux de réintervention à 24 mois est similaire.",
+   "points": [
+    "Vis-plaque dynamique : 107 sur 542 (20 %).",
+    "Vis spongieuses multiples : 117 sur 537 (22 %).",
+    "Nécrose avasculaire plus fréquente avec la vis-plaque (9 % contre 5 %)."
+   ],
+   "piege": "Les analyses en sous-groupes suggèrent un avantage de la vis-plaque chez les fumeurs et dans les fractures déplacées ou basicervicales : c'est une hypothèse, pas une preuve.",
+   "question": "Quel était le critère principal ?",
+   "reponse": "La réintervention sur la hanche dans les 24 mois.",
+   "source": "FAITH Investigators. Lancet, 2017;389:1519-27.",
+   "recherche": "FAITH trial fracture fixation hip Lancet 2017",
+   "relue": false
+  },
+  {
+   "id": "etud-health",
+   "theme": "etudes",
+   "titre": "HEALTH : prothèse totale ou hémiarthroplastie ?",
+   "essentiel": "Pour une fracture déplacée du col chez des patients de 50 ans et plus, pas de différence nette de réintervention à 24 mois.",
+   "points": [
+    "Prothèse totale : 57 sur 718 (7,9 %).",
+    "Hémiarthroplastie : 60 sur 723 (8,3 %).",
+    "Rapport de risque : 0,95 (IC 95 % : 0,64 à 1,40)."
+   ],
+   "piege": "L'essai incluait des patients qui marchaient seuls avant la fracture. Le suivi de deux ans ne renseigne pas sur l'usure cotyloïdienne tardive.",
+   "question": "Quelle complication faut-il surveiller particulièrement avec la prothèse totale ?",
+   "reponse": "L'instabilité ou la luxation, cause la plus fréquente de geste secondaire dans ce groupe.",
+   "source": "HEALTH Investigators. N Engl J Med, 2019;381:2199-208.",
+   "recherche": "HEALTH trial total hip arthroplasty hemiarthroplasty hip fracture NEJM 2019",
+   "relue": false
+  },
+  {
+   "id": "etud-hip-attack",
+   "theme": "etudes",
+   "titre": "HIP ATTACK : opérer la hanche en 6 heures ?",
+   "essentiel": "La chirurgie accélérée n'a pas réduit significativement la mortalité à 90 jours.",
+   "points": [
+    "2 970 patients de 45 ans et plus, 17 pays.",
+    "Délai médian : 6 h contre 24 h.",
+    "Mortalité : 9 % contre 10 %. Complications majeures : 22 % dans les deux groupes."
+   ],
+   "piege": "L'essai ne dit pas qu'on peut attendre longtemps : le groupe témoin était déjà opéré en 24 heures environ.",
+   "question": "Que conclure pour la pratique ?",
+   "reponse": "Viser une chirurgie rapide reste raisonnable, mais descendre de 24 h à 6 h n'a pas montré de gain sur la mortalité.",
+   "source": "HIP ATTACK Investigators. Lancet, 2020;395:698-708.",
+   "recherche": "HIP ATTACK accelerated surgery hip fracture Lancet 2020",
+   "relue": false
+  },
+  {
+   "id": "etud-prevent-clot",
+   "theme": "etudes",
+   "titre": "PREVENT CLOT : aspirine ou HBPM ?",
+   "essentiel": "Après fracture d'un membre opérée ou fracture du bassin, l'aspirine est non inférieure à l'énoxaparine sur la mortalité à 90 jours.",
+   "points": [
+    "12 211 patients.",
+    "Décès : 0,78 % sous aspirine contre 0,73 % sous HBPM.",
+    "Embolies pulmonaires et saignements comparables."
+   ],
+   "piege": "Les thromboses veineuses profondes étaient plus fréquentes sous aspirine (2,5 % contre 1,7 %). La population était jeune, 45 ans en moyenne, et les doses nord-américaines diffèrent des usages locaux.",
+   "question": "La non-infériorité portait sur quel critère ?",
+   "reponse": "Le décès toutes causes à 90 jours, et non la thrombose veineuse.",
+   "source": "METRC. N Engl J Med, 2023;388:203-13.",
+   "recherche": "PREVENT CLOT aspirin low-molecular-weight heparin fracture NEJM 2023",
+   "relue": false
+  },
+  {
+   "id": "etud-flow",
+   "theme": "etudes",
+   "titre": "FLOW : comment laver une fracture ouverte ?",
+   "essentiel": "Le sérum physiologique fait mieux que le savon, et la pression ne change pas le taux de réintervention.",
+   "points": [
+    "2 447 patients analysés.",
+    "Savon : 14,8 % de réinterventions. Sérum : 11,6 %.",
+    "Haute, basse et très basse pression : 13,2 %, 12,7 % et 13,7 %."
+   ],
+   "piege": "Le lavage ne remplace pas un parage chirurgical soigneux.",
+   "question": "Quelle conséquence pratique dans un hôpital aux moyens limités ?",
+   "reponse": "Un lavage au sérum à très basse pression est acceptable et peu coûteux.",
+   "source": "FLOW Investigators. N Engl J Med, 2015;373:2629-41.",
+   "recherche": "FLOW trial wound irrigation open fracture NEJM 2015",
+   "relue": false
+  },
+  {
+   "id": "etud-profher",
+   "theme": "etudes",
+   "titre": "PROFHER : opérer l'humérus proximal ?",
+   "essentiel": "Pour une fracture déplacée touchant le col chirurgical, la chirurgie n'a pas fait mieux que le traitement non opératoire sur deux ans.",
+   "points": [
+    "250 patients, âge moyen 66 ans.",
+    "Oxford Shoulder Score : 39,07 contre 38,32.",
+    "Résultats inchangés à cinq ans."
+   ],
+   "piege": "Les fractures-luxations et les indications chirurgicales évidentes n'étaient pas la cible de l'essai : ne pas extrapoler à toutes les fractures.",
+   "question": "La différence observée était-elle cliniquement pertinente ?",
+   "reponse": "Non : 0,75 point, alors que l'essai fixait à 5 points la différence minimale pertinente.",
+   "source": "Rangan A et al. JAMA, 2015;313:1037-47.",
+   "recherche": "PROFHER trial proximal humerus fracture JAMA 2015",
+   "relue": false
+  },
+  {
+   "id": "cas-loges",
+   "theme": "cas",
+   "titre": "Cas : douleur qui ne cède pas",
+   "essentiel": "Homme de 25 ans, fracture fermée du tibia, plâtré il y a 6 heures. La douleur augmente malgré la morphine et l'extension passive des orteils est insupportable.",
+   "points": [
+    "Suspicion : syndrome des loges aigu.",
+    "Ouvrir immédiatement tout plâtre et pansement, jusqu'à la peau.",
+    "Garder le membre à hauteur du cœur, prévenir le chirurgien senior."
+   ],
+   "piege": "Un pouls présent n'élimine pas le diagnostic. L'absence de pouls et la paralysie sont tardives.",
+   "question": "Quelle mesure aide si l'examen est peu fiable ?",
+   "reponse": "La pression différentielle : pression diastolique moins pression de loge. Une valeur de 30 mmHg ou moins, surtout persistante, soutient l'indication de fasciotomie. La clinique évidente suffit à opérer.",
+   "source": "McQueen MM, Court-Brown CM. J Bone Joint Surg Br, 1996.",
+   "recherche": "acute compartment syndrome differential pressure 30 mmHg",
+   "relue": false
+  },
+  {
+   "id": "cas-arthrite-septique",
+   "theme": "cas",
+   "titre": "Cas : l'enfant qui refuse de marcher",
+   "essentiel": "Enfant de 4 ans, fébrile à 39 °C, refuse l'appui. Hanche en flexion, abduction et rotation latérale, toute mobilisation est douloureuse.",
+   "points": [
+    "Hypothèse à écarter d'abord : arthrite septique de hanche.",
+    "Bilan inflammatoire, hémocultures, échographie.",
+    "Ponction, puis drainage en urgence si l'infection est confirmée ou très probable."
+   ],
+   "piege": "Les critères de Kocher aident à estimer le risque mais ne l'excluent pas, en particulier avec Kingella kingae, souvent peu bruyante chez le jeune enfant.",
+   "question": "Quels sont les quatre critères de Kocher ?",
+   "reponse": "Fièvre supérieure à 38,5 °C, refus d'appui, VS d'au moins 40 mm/h et leucocytes supérieurs à 12 000/mm³.",
+   "source": "Kocher MS et al. J Bone Joint Surg Am, 1999.",
+   "recherche": "Kocher criteria septic arthritis hip children",
+   "relue": false
+  },
+  {
+   "id": "cas-luxation-genou",
+   "theme": "cas",
+   "titre": "Cas : genou instable, pouls présent",
+   "essentiel": "Motard de 30 ans, genou très gonflé et instable dans plusieurs plans. Radiographies sans fracture, pouls distaux perçus.",
+   "points": [
+    "Penser à une luxation du genou réduite spontanément.",
+    "Mesurer l'index de pression cheville-bras et répéter l'examen vasculaire.",
+    "Tester le nerf fibulaire commun."
+   ],
+   "piege": "Un pouls palpable n'exclut pas une lésion de l'artère poplitée.",
+   "question": "À partir de quel index demande-t-on une imagerie vasculaire ?",
+   "reponse": "En dessous de 0,9, on réalise un angioscanner. Des signes francs d'ischémie imposent une exploration sans retarder la revascularisation.",
+   "source": "Mills WJ et al. J Trauma, 2004.",
+   "recherche": "knee dislocation ankle-brachial index popliteal artery injury",
+   "relue": false
+  },
+  {
+   "id": "cas-bassin",
+   "theme": "cas",
+   "titre": "Cas : bassin et choc",
+   "essentiel": "Femme de 40 ans, accident à haute énergie, tension 75/40, bassin douloureux, bassin en livre ouvert sur le cliché.",
+   "points": [
+    "Prise en charge selon l'ATLS avec transfusion précoce.",
+    "Ceinture pelvienne tout de suite.",
+    "Chercher les autres sources de saignement, puis packing ou embolisation selon l'état et les moyens."
+   ],
+   "piege": "La ceinture se place au niveau des grands trochanters, pas des crêtes iliaques. Ne pas répéter les manœuvres de mobilisation du bassin.",
+   "question": "Sang au méat urétral : que faire avant de sonder ?",
+   "reponse": "Suspecter une lésion de l'urètre et discuter d'abord une urétrographie rétrograde, avec avis urologique.",
+   "source": "Coccolini F et al. World J Emerg Surg, 2017 (recommandations WSES).",
+   "recherche": "WSES guidelines pelvic trauma binder",
+   "relue": false
+  },
+  {
+   "id": "cas-luxation-hanche",
+   "theme": "cas",
+   "titre": "Cas : genou contre tableau de bord",
+   "essentiel": "Conducteur de 28 ans, membre inférieur raccourci, en flexion, adduction et rotation médiale.",
+   "points": [
+    "Diagnostic probable : luxation postérieure de hanche.",
+    "Tester le nerf sciatique avant et après réduction.",
+    "Réduire en urgence, idéalement dans les 6 heures, puis faire un scanner."
+   ],
+   "piege": "Chercher une fracture du col avant toute réduction fermée, ainsi qu'une lésion associée du genou.",
+   "question": "À quoi sert le scanner après réduction ?",
+   "reponse": "À vérifier la congruence, chercher un fragment incarcéré et analyser la paroi postérieure de l'acétabulum et la tête fémorale.",
+   "source": "Hougaard K, Thomsen PB. J Bone Joint Surg Am, 1987.",
+   "recherche": "posterior hip dislocation time to reduction osteonecrosis",
+   "relue": false
+  },
+  {
+   "id": "cas-queue-cheval",
+   "theme": "cas",
+   "titre": "Cas : lombalgie et troubles urinaires",
+   "essentiel": "Femme de 45 ans, sciatique bilatérale depuis deux jours, engourdissement périnéal, difficulté à uriner depuis ce matin.",
+   "points": [
+    "Suspicion : syndrome de la queue de cheval.",
+    "IRM en urgence et avis chirurgical du rachis immédiat.",
+    "Évaluer la sensibilité périnéale et mesurer le résidu post-mictionnel."
+   ],
+   "piege": "Un tonus anal normal ne suffit pas à écarter le diagnostic. Attendre l'incontinence installée, c'est souvent arriver trop tard.",
+   "question": "Quelle est la cause la plus fréquente ?",
+   "reponse": "Une hernie discale lombaire volumineuse.",
+   "source": "GIRFT, National Suspected Cauda Equina Syndrome Pathway, 2023.",
+   "recherche": "cauda equina syndrome diagnosis MRI post-void residual",
+   "relue": false
+  }
+ ]
+}

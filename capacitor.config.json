@@ -1,0 +1,14 @@
+{
+  "appId": "app.orthojour.fiches",
+  "appName": "Ortho du jour",
+  "webDir": "www",
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_ortho",
+      "iconColor": "#B4491A"
+    }
+  },
+  "android": {
+    "adjustMarginsForEdgeToEdge": "auto"
+  }
+}

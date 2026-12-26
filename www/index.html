@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Ortho du jour</title>
+<style>
+:root{--fond:#e9eff1;--carte:#fbfdfd;--encre:#10262e;--gris:#4b626b;--trait:#c3d0d5;--iode:#b4491a;--iode-fond:#f8e6db;--os:#1c5566;--sur:#fff}
+@media(prefers-color-scheme:dark){:root{--fond:#0b1a20;--carte:#12262e;--encre:#e4eef1;--gris:#9fb4bc;--trait:#2b454f;--iode:#f08a55;--iode-fond:#33221a;--os:#8cc6d6;--sur:#0b1a20}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.5 Roboto,system-ui,sans-serif;padding:env(safe-area-inset-top) 0 calc(72px + env(safe-area-inset-bottom))}
+main{max-width:640px;margin:auto;padding:16px}
+h1{font-size:27px;line-height:1.2;margin:4px 0 12px;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:15px;margin:0 0 4px}
+p{margin:0 0 10px}
+a{color:var(--os)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--iode);outline-offset:2px}
+.rachis{display:flex;gap:5px;list-style:none;margin:0 0 18px;padding:0}
+.rachis li{flex:1;height:44px;background:var(--carte);color:var(--gris);clip-path:polygon(0 0,100% 12%,88% 50%,100% 88%,0 100%,10% 50%);font-weight:600}
+.rachis li>*{display:grid;place-items:center;height:100%;color:inherit;text-decoration:none}
+.rachis .lu{background:var(--os);color:var(--sur)}
+.rachis [aria-current]{background:var(--iode);color:var(--sur)}
+article,.bloc{background:var(--carte);border-radius:14px;padding:18px}
+.bloc{margin-bottom:14px}
+.tete{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.theme{color:var(--gris);font-size:15px;margin:0}
+.etoile{border:0;background:none;font-size:27px;line-height:1;width:48px;height:48px;margin:-8px -10px -8px 0;color:var(--iode)}
+.essentiel{font-size:19px;line-height:1.42}
+.points{padding-left:20px;margin:0 0 16px}.points li{margin:6px 0}.points li::marker{color:var(--iode)}
+.piege{background:var(--iode-fond);border-radius:10px;padding:12px 14px;margin-bottom:18px}.piege h2{color:var(--iode)}.piege p{margin:0}
+.question{border-top:1px solid var(--trait);padding-top:16px}
+.plein,.invite{width:100%;min-height:48px;border:0;border-radius:10px;background:var(--os);color:var(--sur);font-weight:600;padding:10px 14px}
+.invite{background:var(--iode);margin-bottom:14px}
+footer{margin-top:18px;padding-top:12px;border-top:1px solid var(--trait);font-size:15px;color:var(--gris)}
+footer a{display:inline-block;padding:8px 0}
+.arelire,.note{font-size:15px;color:var(--gris)}.arelire{margin:4px 0 0}
+.retour{display:inline-block;padding:10px 0;margin-bottom:4px}
+.outils{display:flex;gap:8px;margin-bottom:12px}
+input,select{min-height:48px;border:1px solid var(--trait);border-radius:10px;background:var(--carte);padding:8px 12px;min-width:0}
+.outils>*{flex:1;width:50%}
+label{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.liste{list-style:none;margin:0;padding:0;background:var(--carte);border-radius:14px;overflow:hidden}
+.liste li+li{border-top:1px solid var(--trait)}
+.liste a{display:block;padding:12px 16px;text-decoration:none;color:inherit}
+.liste strong{display:block;font-weight:600}.liste span{font-size:15px;color:var(--gris)}.vide{padding:16px}
+nav{position:fixed;inset:auto 0 0;display:flex;background:var(--carte);border-top:1px solid var(--trait);padding-bottom:env(safe-area-inset-bottom)}
+nav a{flex:1;min-height:60px;display:grid;place-items:center;text-decoration:none;color:var(--gris);border-top:3px solid transparent}
+nav a[aria-current]{color:var(--iode);font-weight:700;border-color:var(--iode)}
+[hidden]{display:none}.reponse{font-size:18px}
+</style>
+</head>
+<body>
+<main id="contenu">Chargement…</main>
+<nav aria-label="Principale"><a href="#/jour" data-vue="jour">Aujourd'hui</a><a href="#/fiches" data-vue="fiches">Fiches</a><a href="#/reglages" data-vue="reglages">Réglages</a></nav>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
